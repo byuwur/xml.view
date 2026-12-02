@@ -73,12 +73,12 @@ await view.ready;
 
 ```jsx
 import React from "react";
-import XMLView from "@byuwur/xml.view/react";
+import XMLview from "@byuwur/xml.view/react";
 import "@byuwur/xml.view/style.css";
 
 export default function App() {
   const value = "<item>Example</item>";
-  return <XMLView value={value} />;
+  return <XMLview value={value} />;
 }
 ```
 
@@ -92,14 +92,14 @@ export default function App() {
 ```typescript
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import XMLView from "@byuwur/xml.view/angular";
+import XMLview from "@byuwur/xml.view/angular";
 import "@byuwur/xml.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [XMLView],
-  template: '<by-xml-view [value]="value" />'
+  imports: [XMLview],
+  template: '<XMLview [value]="value" />'
 })
 class App {
   value = "<item>Example</item>";
@@ -117,14 +117,14 @@ bootstrapApplication(App).catch(console.error);
 
 ```vue
 <script setup>
-import XMLView from "@byuwur/xml.view/vue";
+import XMLview from "@byuwur/xml.view/vue";
 import "@byuwur/xml.view/style.css";
 
 const value = "<item>Example</item>";
 </script>
 
 <template>
-  <XMLView :value="value" />
+  <XMLview :value="value" />
 </template>
 ```
 
@@ -137,13 +137,13 @@ const value = "<item>Example</item>";
 
 ```svelte
 <script>
-  import XMLView from "@byuwur/xml.view/svelte";
+  import XMLview from "@byuwur/xml.view/svelte";
   import "@byuwur/xml.view/style.css";
 
   const value = "<item>Example</item>";
 </script>
 
-<XMLView {value} />
+<XMLview {value} />
 ```
 
 </details>
@@ -154,12 +154,12 @@ const value = "<item>Example</item>";
 `src/App.jsx`
 
 ```jsx
-import XMLView from "@byuwur/xml.view/solid";
+import XMLview from "@byuwur/xml.view/solid";
 import "@byuwur/xml.view/style.css";
 
 export default function App() {
   const value = "<item>Example</item>";
-  return <XMLView value={value} />;
+  return <XMLview value={value} />;
 }
 ```
 
@@ -174,12 +174,12 @@ Use a Preact project with `@preact/preset-vite`, which aliases React to `preact/
 
 ```jsx
 import React from "react";
-import XMLView from "@byuwur/xml.view/react";
+import XMLview from "@byuwur/xml.view/react";
 import "@byuwur/xml.view/style.css";
 
 export function App() {
   const value = "<item>Example</item>";
-  return <XMLView value={value} />;
+  return <XMLview value={value} />;
 }
 
 export default App;
@@ -196,12 +196,12 @@ export default App;
 "use client";
 
 import React from "react";
-import XMLView from "@byuwur/xml.view/react";
+import XMLview from "@byuwur/xml.view/react";
 import "@byuwur/xml.view/style.css";
 
 export default function App() {
   const value = "<item>Example</item>";
-  return <XMLView value={value} />;
+  return <XMLview value={value} />;
 }
 ```
 
@@ -214,14 +214,14 @@ export default function App() {
 
 ```vue
 <script setup>
-import XMLView from "@byuwur/xml.view/vue";
+import XMLview from "@byuwur/xml.view/vue";
 import "@byuwur/xml.view/style.css";
 
 const value = "<item>Example</item>";
 </script>
 
 <template>
-  <XMLView :value="value" />
+  <XMLview :value="value" />
 </template>
 ```
 
@@ -234,13 +234,13 @@ const value = "<item>Example</item>";
 
 ```svelte
 <script>
-  import XMLView from "@byuwur/xml.view/svelte";
+  import XMLview from "@byuwur/xml.view/svelte";
   import "@byuwur/xml.view/style.css";
 
   const value = "<item>Example</item>";
 </script>
 
-<XMLView {value} />
+<XMLview {value} />
 ```
 
 </details>
@@ -252,15 +252,14 @@ const value = "<item>Example</item>";
 
 ```astro
 ---
+import { XMLview } from "@byuwur/xml.view/element";
 import "@byuwur/xml.view/style.css";
 ---
 
-<by-xml-view></by-xml-view>
+<XMLview value={"<item>Example</item>"} />
 <script>
   import { defineElement } from "@byuwur/xml.view/element";
   defineElement();
-  const element = document.querySelector("by-xml-view");
-  if (element) element.value = "<item>Example</item>";
 </script>
 ```
 
@@ -269,14 +268,16 @@ import "@byuwur/xml.view/style.css";
 <details>
 <summary><img src="https://cdn.jsdelivr.net/gh/webcomponents/webcomponents-icons@9e5e637a1951c1e27dd06ca7076fb28ced4e8f77/logo/logo_48x48.png" width="18" alt="" /> Web Components</summary>
 
+The native HTML tag is `<by-xml-view>`. `defineElement()` registers it and returns its constructor.
+
 `src/main.js`
 
 ```javascript
 import { defineElement } from "@byuwur/xml.view/element";
 import "@byuwur/xml.view/style.css";
 
-defineElement();
-const element = document.createElement("by-xml-view");
+const XMLview = defineElement();
+const element = new XMLview();
 element.value = "<item>Example</item>";
 document.body.append(element);
 ```

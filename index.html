@@ -538,66 +538,66 @@ await view.ready;
 import { defineElement } from "@byuwur/xml.view/element";
 import "@byuwur/xml.view/style.css";
 
-defineElement();
-const element = document.createElement("by-xml-view");
+const XMLview = defineElement();
+const element = new XMLview();
 element.value = "<item>Example</item>";
 document.body.append(element);</textarea
             >
             <textarea id="example-react" data-language="jsx">
 import React from "react";
-import XMLView from "@byuwur/xml.view/react";
+import XMLview from "@byuwur/xml.view/react";
 import "@byuwur/xml.view/style.css";
 
 export default function App() {
   const value = "<item>Example</item>";
-  return <XMLView value={value} />;
+  return <XMLview value={value} />;
 }</textarea
             >
             <textarea id="example-preact" data-language="jsx">
 import React from "react";
-import XMLView from "@byuwur/xml.view/react";
+import XMLview from "@byuwur/xml.view/react";
 import "@byuwur/xml.view/style.css";
 
 export function App() {
   const value = "<item>Example</item>";
-  return <XMLView value={value} />;
+  return <XMLview value={value} />;
 }
 
 export default App;</textarea
             >
             <textarea id="example-vue" data-language="html">
 &lt;script setup>
-import XMLView from "@byuwur/xml.view/vue";
+import XMLview from "@byuwur/xml.view/vue";
 import "@byuwur/xml.view/style.css";
 
 const value = "<item>Example</item>";
 &lt;/script>
 
 <template>
-  <XMLView :value="value" />
+  <XMLview :value="value" />
 </template></textarea
             >
             <textarea id="example-svelte" data-language="html">
 &lt;script>
-  import XMLView from "@byuwur/xml.view/svelte";
+  import XMLview from "@byuwur/xml.view/svelte";
   import "@byuwur/xml.view/style.css";
 
   const value = "<item>Example</item>";
 &lt;/script>
 
-<XMLView {value} /></textarea
+<XMLview {value} /></textarea
             >
             <textarea id="example-angular" data-language="typescript">
 import { Component } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import XMLView from "@byuwur/xml.view/angular";
+import XMLview from "@byuwur/xml.view/angular";
 import "@byuwur/xml.view/style.css";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [XMLView],
-  template: '<by-xml-view [value]="value" />'
+  imports: [XMLview],
+  template: '<XMLview [value]="value" />'
 })
 class App {
   value = "<item>Example</item>";
@@ -606,37 +606,36 @@ class App {
 bootstrapApplication(App).catch(console.error);</textarea
             >
             <textarea id="example-solid" data-language="jsx">
-import XMLView from "@byuwur/xml.view/solid";
+import XMLview from "@byuwur/xml.view/solid";
 import "@byuwur/xml.view/style.css";
 
 export default function App() {
   const value = "<item>Example</item>";
-  return <XMLView value={value} />;
+  return <XMLview value={value} />;
 }</textarea
             >
             <textarea id="example-next" data-language="jsx">
 "use client";
 
 import React from "react";
-import XMLView from "@byuwur/xml.view/react";
+import XMLview from "@byuwur/xml.view/react";
 import "@byuwur/xml.view/style.css";
 
 export default function App() {
   const value = "<item>Example</item>";
-  return <XMLView value={value} />;
+  return <XMLview value={value} />;
 }</textarea
             >
             <textarea id="example-astro" data-language="html">
 ---
+import { XMLview } from "@byuwur/xml.view/element";
 import "@byuwur/xml.view/style.css";
 ---
 
-<by-xml-view></by-xml-view>
+<XMLview value={"<item>Example</item>"} />
 &lt;script>
   import { defineElement } from "@byuwur/xml.view/element";
   defineElement();
-  const element = document.querySelector("by-xml-view");
-  if (element) element.value = "<item>Example</item>";
 &lt;/script></textarea
             >
           </template>
