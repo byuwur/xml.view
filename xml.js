@@ -535,6 +535,7 @@
       }
       const root = document.createDocumentFragment(),
         containers = new Map();
+      // Capture the opening XML declaration after any BOM or whitespace so the viewer can display it alongside the parsed tree.
       const declaration = typeof source === "string" ? source.match(/^\uFEFF?\s*(<\?xml\s[\s\S]*?\?>)/)?.[1] : null;
       if (declaration && !query) root.appendChild(node("div", "byXMLpi", declaration));
       let count = 0;
