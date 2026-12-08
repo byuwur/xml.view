@@ -1,5 +1,12 @@
 # XML.view
 
+<!--
+  File: README.md
+  Desc: Introduces XML.view and documents its usage and setup.
+  Deps: None.
+  Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+-->
+
 Explore elements, attributes, namespaces, text, comments, and CDATA in a searchable tree.
 
 ![XML.view preview](prev.jpg)

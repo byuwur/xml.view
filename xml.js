@@ -2,7 +2,9 @@
 /*
  * File: xml.js
  * Desc: Standalone XML.view. No runtime dependencies.
+ * Deps: None.
  * Copyright (c) 2026 Andres Trujillo [Mateus] byUwUr
+ *
  * https://github.com/byuwur/xml.view
  * MIT License (see LICENSE).
  */
