@@ -705,9 +705,12 @@
     }
     // This document stays detached. Only its text/attributes are copied into viewer-owned HTML.
     const document = new DOMParser().parseFromString(source, "application/xml");
-    // Browser engines place XML parse errors in different namespaces; ordinary elements named parsererror are valid.
-    const error = ["http://www.mozilla.org/newlayout/xml/parsererror.xml", "http://www.w3.org/1999/xhtml"].map((namespace) => document.getElementsByTagNameNS(namespace, "parsererror")[0]).find(Boolean);
-    if (error) throw new SyntaxError(error.textContent.trim());
+    // Firefox replaces the root. Chromium and WebKit insert an XHTML error report into the partial tree.
+    const root = document.documentElement;
+    if (root.localName === "parsererror" && root.namespaceURI === "http://www.mozilla.org/newlayout/xml/parsererror.xml") throw new SyntaxError(root.textContent.trim());
+    for (const error of document.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "parsererror")) {
+      if (error.firstElementChild?.localName === "h3" && error.children[1]?.localName === "div") throw new SyntaxError(error.textContent.trim());
+    }
     // Enforce depth and node budgets before building viewer records or HTML.
     const stack = [{ value: document, depth: 0 }];
     let count = 0;

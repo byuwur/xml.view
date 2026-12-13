@@ -112,5 +112,11 @@ test("XML library", { timeout: 30000 }, async (t) => {
     assert.equal(await page.locator(".byVIEWcopy").isDisabled(), true);
   });
 
+  await t.test("ordinary XHTML parsererror elements remain document content", async () => {
+    const xml = '<r><parsererror xmlns="http://www.w3.org/1999/xhtml">ordinary text</parsererror></r>';
+    assert.equal(await page.evaluate((xml) => byXMLviewer(root, xml).ready, xml), true);
+    assert.match(await page.locator(".byXMLtree").textContent(), /ordinary text/);
+  });
+
   assert.deepEqual(errors, [], "No uncaught browser errors");
 });

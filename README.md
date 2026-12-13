@@ -341,7 +341,7 @@ Copy value uses an element's textContent or a leaf's nodeValue. The XML declarat
 
 DTDs/DOCTYPE declarations, including internal/external entities, are rejected. Standard XML entities and numeric references are supported; declaration-like text in comments/CDATA stays ordinary data. Nodes are never imported into the page, and scripts, styles, or external resources are not activated.
 
-Parse-error messages vary by browser. Elements named `parsererror` in the XHTML or Mozilla parser-error namespaces are reserved for error detection; use another namespace for user data with that name.
+Parse errors use the browser’s native report. Ordinary nested `parsererror` elements are allowed.
 
 ### XML options and limits
 
