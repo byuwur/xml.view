@@ -278,12 +278,14 @@
    * Create a copy action for the complete source, including content outside the visible rendered chunk.
    * @param {Function} getText Callback that returns the text to copy.
    * @param {string} label Human-readable label.
+   * @param {Function} canCopy Whether the source is available.
    * @returns {HTMLButtonElement}
    */
-  const createCopyButton = (getText, label) => {
+  const createCopyButton = (getText, label, canCopy) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "byVIEWcopy";
+    button.disabled = !canCopy();
     button.innerHTML = /* HTML */ `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
         <!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
@@ -305,6 +307,7 @@
     button.addEventListener("mouseleave", reset);
     button.addEventListener("focusout", reset);
     button.addEventListener("click", async (event) => {
+      if (button.disabled) return;
       button.disabled = true;
       let message = "Copied!";
       try {
@@ -316,7 +319,7 @@
         button.dataset.state = "error";
         message = "Copy failed. Check clipboard access.";
       } finally {
-        button.disabled = false;
+        button.disabled = !canCopy();
         button.title = `${message} ${label}`;
         button.setAttribute("aria-label", button.title);
       }
@@ -343,6 +346,7 @@
       info.appendChild(link);
     }
     let theme, sizes, copy;
+    let copyReady = false;
     const update = (options, changes = {}) => {
       const rebuild = ["toolbar", "credits", "themeToggle", "fontSizeControls", "copyButton"].some((key) => key in changes && changes[key] !== options[key]);
       if ("fontSize" in changes || "theme" in changes || "palette" in changes) {
@@ -367,7 +371,7 @@
           controls.appendChild(sizes.group);
         }
         if (copyButton) {
-          copy ??= createCopyButton(getText, copyLabel);
+          copy ??= createCopyButton(getText, copyLabel, () => copyReady);
           const slot = node("div", "byVIEWcopySlot");
           slot.appendChild(copy);
           controls.appendChild(slot);
@@ -381,6 +385,11 @@
       if (!visible) toolbar.remove();
       else if (bottom && toolbar !== element.lastElementChild) element.appendChild(toolbar);
       else if (!bottom && toolbar !== element.firstElementChild) element.prepend(toolbar);
+    };
+    update.setCopyReady = (ready) => {
+      if (copyReady === ready) return;
+      copyReady = ready;
+      if (copy) copy.disabled = !ready;
     };
     update(initialOptions);
     return update;
@@ -437,6 +446,7 @@
     instances.set(element, state);
     state.error = (error) => {
       if (!state.active) return;
+      state.updateControls.setCopyReady(false);
       element.setAttribute("aria-busy", "false");
       const message = node("p", "byVIEWerror", error.message);
       message.setAttribute("role", "alert");
@@ -445,6 +455,7 @@
     if (previous) {
       element.classList.add("byVIEWready");
       state.updateControls = previous.updateControls;
+      state.updateControls.setCopyReady(false);
       return state;
     }
     element.replaceChildren();
@@ -612,6 +623,7 @@
         await pause();
         if (!state.active) return false;
         records = xmlRecords(byXMLviewer.parse(source), options);
+        state.updateControls.setCopyReady(true);
         return await render();
       } catch (error) {
         state.error(error);
