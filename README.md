@@ -7,7 +7,9 @@
   Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
 -->
 
-Explore elements, attributes, namespaces, text, comments, and CDATA in a searchable tree.
+Search an XML tree by element, attribute or namespace.
+
+[Live playground](https://xml.byuwur.co/) · [HTML quick start](#quick-start) · [npm and frameworks](#npm-and-frameworks)
 
 ![XML.view preview](prev.jpg)
 
@@ -32,7 +34,8 @@ Explore elements, attributes, namespaces, text, comments, and CDATA in a searcha
 <div id="viewer" data-theme="light"></div>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    byXMLviewer(document.getElementById("viewer"), '<root><item id="1">Hello</item></root>', { collapsed: true });
+    const xml = '<catalog xmlns:app="urn:example"><app:item id="1"><![CDATA[<raw> text]]></app:item></catalog>';
+    byXMLviewer(document.getElementById("viewer"), xml, { search: true });
   });
 </script>
 ```

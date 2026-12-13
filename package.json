@@ -1,7 +1,20 @@
 {
   "name": "@byuwur/xml.view",
   "version": "2.7.0",
-  "description": "Easily integrable XML Viewer component.",
+  "description": "Search an XML tree by element, attribute or namespace.",
+  "keywords": [
+    "xml-viewer",
+    "xml",
+    "xml-tree",
+    "namespaces",
+    "cdata",
+    "javascript",
+    "web-components",
+    "withastro",
+    "ui"
+  ],
+  "homepage": "https://xml.byuwur.co/",
+  "bugs": "https://github.com/byuwur/xml.view/issues",
   "license": "MIT",
   "author": "Andres Trujillo [Mateus] byUwUr",
   "repository": "git+https://github.com/byuwur/xml.view.git",
