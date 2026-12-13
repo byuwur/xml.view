@@ -118,5 +118,19 @@ test("XML library", { timeout: 30000 }, async (t) => {
     assert.match(await page.locator(".byXMLtree").textContent(), /ordinary text/);
   });
 
+  await t.test("clearing search restores the reader's collapsed branches", async () => {
+    await page.evaluate(() => byXMLviewer(root, "<root><name>alpha</name><other>beta</other></root>", { search: true, collapsed: false }).ready);
+    const branch = page.locator("details").nth(1);
+    await branch.evaluate((entry) => {
+      entry.open = false;
+    });
+    const search = page.getByRole("searchbox");
+    for (const query of ["alpha", "alp", ""]) {
+      await search.fill(query);
+      await page.waitForSelector('#viewer[aria-busy="false"]');
+      assert.equal(await branch.evaluate((entry) => entry.open), Boolean(query));
+    }
+  });
+
   assert.deepEqual(errors, [], "No uncaught browser errors");
 });

@@ -555,13 +555,17 @@
     state.content.append(actions, panel);
     const serializer = new XMLSerializer();
     let records = [],
-      generation = 0;
+      generation = 0,
+      savedBranches;
     // ===== RENDERING =====
     const render = async () => {
       const version = ++generation;
       element.setAttribute("aria-busy", "true");
       const query = search.value.toLowerCase(),
         included = new Set();
+      // The complete tree is rebuilt in document order. Search opens only its temporary paths.
+      if (query && !savedBranches) savedBranches = Array.from(tree.querySelectorAll("details"), (branch) => branch.open);
+      let branchIndex = 0;
       let matches = 0;
       for (let i = 0; i < records.length; i++) {
         const record = records[i];
@@ -588,7 +592,7 @@
         if (value.nodeType === 1) {
           // Native details/summary provide keyboard disclosure behavior; a noncollapsible tree uses plain containers.
           const details = node(!collapsible ? "div" : "details", "byXMLnode");
-          details.open = Boolean(query) || !options.collapsed;
+          details.open = Boolean(query) || (savedBranches?.[branchIndex++] ?? !options.collapsed);
           const summary = node(!collapsible ? "div" : "summary", "byXMLheader");
           summary.appendChild(node("span", "byXMLtag", `<${value.nodeName}`));
           for (const attribute of value.attributes) {
@@ -630,6 +634,7 @@
       if (!state.active || version !== generation) return false;
       // Publish the complete fragment only after cancellation checks; stale searches cannot replace it.
       tree.replaceChildren(root);
+      if (!query) savedBranches = undefined;
       state.syncStatus = () => {
         const { statusBar = true } = options;
         status.hidden = !statusBar && records.length > 0 && (!query || matches > 0);
@@ -681,6 +686,7 @@
         }
         if (Object.hasOwn(changes, "statusBar")) state.syncStatus?.();
         if ("collapsed" in changes) {
+          savedBranches = undefined;
           for (const branch of tree.querySelectorAll("details")) branch.open = Boolean(search.value) || !options.collapsed;
         }
         if (redraw) {

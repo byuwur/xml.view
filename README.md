@@ -345,13 +345,13 @@ Parse errors use the browser’s native report. Ordinary nested `parsererror` el
 
 ### XML options and limits
 
-| Option           | Default | Behavior                                                                                                                                                                                       |
-| ---------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `collapsible`    | `true`  | Show disclosure controls; false keeps every node expanded.                                                                                                                                     |
-| `collapsed`      | `false` | Initially close element disclosures.                                                                                                                                                           |
-| `showWhitespace` | `false` | Include whitespace-only text nodes. Significant text spacing is always retained.                                                                                                               |
-| `search`         | `false` | Case-insensitive substring search over node names, attribute names/values, and leaf values. Show matching nodes and their ancestor paths, expanded. Clearing restores initial collapse policy. |
-| `copyNodes`      | `false` | Show node copy buttons, including collapsed descendants.                                                                                                                                       |
+| Option           | Default | Behavior                                                                                                                                                                                                       |
+| ---------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `collapsible`    | `true`  | Show disclosure controls; false keeps every node expanded.                                                                                                                                                     |
+| `collapsed`      | `false` | Initially close element disclosures.                                                                                                                                                                           |
+| `showWhitespace` | `false` | Include whitespace-only text nodes. Significant text spacing is always retained.                                                                                                                               |
+| `search`         | `false` | Case-insensitive substring search over node names, attribute names/values, and leaf values. Show matching nodes and their ancestor paths, expanded. Clearing the search restores the previous expansion state. |
+| `copyNodes`      | `false` | Show node copy buttons, including collapsed descendants.                                                                                                                                                       |
 
 Expand/collapse affects displayed elements only. Filtering leaves source XML unchanged. Mixed text and elements keep document order; indentation is for navigation.
 
