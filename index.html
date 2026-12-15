@@ -1205,7 +1205,7 @@ import "@byuwur/xml.view/style.css";
       "use strict";
 
       document.addEventListener("DOMContentLoaded", () => {
-        const endScript = "</" + "script>";
+        const END_SCRIPT = "</" + "script>";
         const controlTooltips = [];
         if (window.bootstrap?.Tooltip && typeof window.Popper?.createPopper === "function") {
           document.querySelectorAll('#viewer-options label[data-bs-toggle="tooltip"]').forEach((label) => {
@@ -1231,15 +1231,15 @@ import "@byuwur/xml.view/style.css";
         const error = document.getElementById("source-error");
         const status = document.getElementById("render-status");
         // prettier-ignore
-        const samples = {
+        const SAMPLES = {
           default: {"name": "Default showcase", "source": "\u003c?xml version=\"1.0\"?>\n\u003ccatalog xmlns:app=\"urn:example\">\n  \u003c!-- A small, independent viewer -->\n  \u003capp:item id=\"1\">\u003cname>Andres &amp; friends\u003c/name>\u003cnotes>\u003c![CDATA[\u003craw> text]]>\u003c/notes>\u003c/app:item>\n  \u003c?ready yes?>\n\u003c/catalog>"},
           namespaces: {"name": "Namespaces", "source": "\u003ccatalog xmlns:app=\"urn:example\">\u003capp:item id=\"1\">Hello\u003c/app:item>\u003c/catalog>"},
           nodes: {"name": "CDATA & comments", "source": "\u003c?xml version=\"1.0\"?>\n\u003croot>\u003c!-- A note -->\u003c![CDATA[\u003craw> & text]]>\u003c?ready yes?>\u003c/root>"},
           mixed: {"name": "Mixed content", "source": "\u003cp>Hello \u003cstrong>world\u003c/strong> &amp; friends.\u003c/p>"},
         };
-        source.value = samples.default.source;
+        source.value = SAMPLES.default.source;
         const initialSource = source.value;
-        const defaults = {
+        const DEFAULTS = {
           toolbar: true,
           credits: true,
           fontSizeControls: true,
@@ -1389,7 +1389,7 @@ import "@byuwur/xml.view/style.css";
         border: 0;
       }
     </style>
-    ${`<script src="xml.js">${endScript}`}
+    ${`<script src="xml.js">${END_SCRIPT}`}
   </head>
   <body>
     <div id="viewer" data-theme="light"></div>
@@ -1519,7 +1519,7 @@ import "@byuwur/xml.view/style.css";
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>XML.view</title>
     <link rel="stylesheet" href="${base}xml${min}.css">
-    ${`<script src="${base}xml${min}.js" defer>${endScript}`}
+    ${`<script src="${base}xml${min}.js" defer>${END_SCRIPT}`}
   </head>
   <body>
     <div id="viewer" data-theme="light"></div>
@@ -1528,10 +1528,10 @@ import "@byuwur/xml.view/style.css";
         byXMLviewer(
           document.getElementById("viewer"),
           ${jsString(initialSource)},
-          ${JSON.stringify(defaults, null, 2).replaceAll("\n", "\n          ")}
+          ${JSON.stringify(DEFAULTS, null, 2).replaceAll("\n", "\n          ")}
         );
       });
-    ${endScript}`}
+    ${END_SCRIPT}`}
   </body>
 </html>`);
           document.getElementById("install-note").textContent = cdn ? "CDN updates may take time to reach caches." : "Place the HTML beside xml.js and xml.css.";
@@ -1626,7 +1626,7 @@ import "@byuwur/xml.view/style.css";
 
         document.querySelectorAll("[data-example]").forEach((button) =>
           button.addEventListener("click", () => {
-            const example = samples[button.dataset.example];
+            const example = SAMPLES[button.dataset.example];
             ++sourceVersion;
             source.value = example.source;
 
@@ -1726,13 +1726,13 @@ import "@byuwur/xml.view/style.css";
           const editor = document.getElementById("custom-theme-css");
           const themeStatus = document.getElementById("theme-status");
           const selector = `.by${name.toUpperCase()}document`;
-          const bg = "--by-view-document-bg";
+          const BACKGROUND_PROPERTY = "--by-view-document-bg";
           const ink = name === "md" ? "--by-md-text" : name === "json" ? "--by-json-text" : "--by-view-text";
-          const properties = ["font-family", "font-size", "line-height", "--by-view-controls-font", bg, "--by-view-container-bg", ink];
+          const PROPERTIES = ["font-family", "font-size", "line-height", "--by-view-controls-font", BACKGROUND_PROPERTY, "--by-view-container-bg", ink];
           const declarations = () => {
             const rules = fields.map((field, index) => {
               const value = field.id === "preview-controls-font" ? field.querySelector("input:checked").value : field.value;
-              return [properties[index], field.checkValidity() ? value : ""];
+              return [PROPERTIES[index], field.checkValidity() ? value : ""];
             });
             if (!["md", "json"].includes(name)) rules.push(["--by-view-content-font", rules[0][1]], ["--by-view-line-height", rules[2][1]]);
             return rules.filter(([property, value]) => property !== "font-size" && value);
@@ -1753,7 +1753,7 @@ import "@byuwur/xml.view/style.css";
                 document.body.appendChild(probe);
                 const style = document.defaultView.getComputedStyle(probe);
                 const rules = [...style]
-                  .filter((property) => property.startsWith("--by-") && property !== "--by-view-toggle-position" && !property.endsWith("-themes-loaded") && !/font|line-height/.test(property))
+                  .filter((property) => property.startsWith("--by-") && property !== "--by-view-toggle-position" && !property.endsWith("-themes-loaded") && !property.includes("font") && !property.includes("line-height"))
                   .sort()
                   .map((property) => `  ${property}: ${style.getPropertyValue(property).trim()};`)
                   .join("\n");
