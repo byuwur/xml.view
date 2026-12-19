@@ -4,7 +4,7 @@
   File: README.md
   Desc: Introduces XML.view and documents its usage and setup.
   Deps: None.
-  Copyright (c) 2026 Andrés Trujillo [Mateus] byUwUr
+  Copyright (c) 2026 Andrés Trujillo [Mateus] @byUwUr
 -->
 
 Search an XML tree by element, attribute or namespace.
@@ -459,4 +459,4 @@ Run `npm run verify:package` to pack, install and check this package in a fresh 
 
 ## License
 
-MIT (c) 2026 Andres Trujillo [Mateus] byUwUr. See [LICENSE](LICENSE.md).
+MIT (c) 2026 Andrés Trujillo [Mateus] @byUwUr. See [LICENSE](LICENSE.md).
