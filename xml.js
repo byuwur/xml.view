@@ -13,7 +13,7 @@
   if (global.byXMLviewer?.initialized) return;
 
   // ===== METADATA =====
-  byXMLviewer.VERSION = "2.8"; // 2026-12-11
+  byXMLviewer.VERSION = "2.9"; // 2026-12-22
   // Mirrored helpers are checked by code.view/.github/scripts/check-family.mjs.
   const COMPONENT_NAME = "XML.view";
   const THEME_FILE = "xml";
