@@ -716,13 +716,20 @@
     return state.api;
   }
 
+  /**
+   * Parse a string into a detached XML document. Empty input returns null.
+   * Reject invalid markup and DTDs, and enforce the input, node and depth limits.
+   */
   byXMLviewer.parse = (source) => {
     if (typeof source !== "string") throw new TypeError("XML input must be a string.");
     if (source.length > 2000000) throw new RangeError("XML exceeds 2 million characters.");
     if (!source.trim()) return null;
     // Reject DTDs before parsing, including external entities, but allow declaration-like text in comments/CDATA.
     for (let i = source.indexOf("<"); i !== -1; i = source.indexOf("<", i + 1)) {
-      const end = source.startsWith("<!--", i) ? "-->" : source.startsWith("<![CDATA[", i) ? "]]>" : source.startsWith("<?", i) ? "?>" : null;
+      let end;
+      if (source.startsWith("<!--", i)) end = "-->";
+      if (source.startsWith("<![CDATA[", i)) end = "]]>";
+      if (source.startsWith("<?", i)) end = "?>";
       if (end) {
         const close = source.indexOf(end, i + 2);
         i = close < 0 ? source.length : close + end.length - 1;
