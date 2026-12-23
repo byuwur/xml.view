@@ -659,7 +659,13 @@
         status.hidden = !statusBar && records.length > 0 && (!query || matches > 0);
       };
       state.syncStatus();
-      status.textContent = records.length ? (query ? `${matches} matching nodes` : `${records.length} nodes`) : "No XML document.";
+      let message = "No XML document.";
+      if (records.length) {
+        const count = query ? matches : records.length;
+        const unit = count === 1 ? "node" : "nodes";
+        message = query ? `${count} matching ${unit}` : `${count} ${unit}`;
+      }
+      status.textContent = message;
       element.setAttribute("aria-busy", "false");
       return true;
     };

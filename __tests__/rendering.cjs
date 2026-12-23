@@ -50,6 +50,16 @@ test("XML library", { timeout: 30000 }, async (t) => {
     assert.match(await page.locator(".byXMLtree").textContent(), /value & more/);
   });
 
+  await t.test("reports singular and empty search results", async () => {
+    await page.evaluate(() => byXMLviewer(root, "<fruit>pear</fruit>", { search: true }).ready);
+    const search = page.getByRole("searchbox");
+    const status = page.locator(".byVIEWstatus");
+    await search.fill("pear");
+    assert.equal(await status.textContent(), "1 matching node");
+    await search.fill("absent");
+    assert.equal(await status.textContent(), "0 matching nodes");
+  });
+
   await t.test("rejects malformed XML and DTDs, and keeps markup inert", async () => {
     const result = await page.evaluate(async () => {
       const malformed = await byXMLviewer(root, "<a><b></a>").ready;
